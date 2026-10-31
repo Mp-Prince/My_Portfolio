@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#f7f5ef"/>
+  <rect x="22" y="22" width="856" height="556" rx="8" fill="none" stroke="#1b3655" stroke-width="3"/>
+  <rect x="34" y="34" width="832" height="532" rx="5" fill="none" stroke="#c29a52" stroke-width="1.5"/>
+  <path d="M75 110V75h35M790 75h35v35M75 490v35h35M790 525h35v-35" fill="none" stroke="#c29a52" stroke-width="4"/>
+  <text x="450" y="126" text-anchor="middle" fill="#1b3655" font-family="Georgia,serif" font-size="21" letter-spacing="5">CERTIFICATE OF ACHIEVEMENT</text>
+  <path d="M300 151h300" stroke="#c29a52" stroke-width="2"/>
+  <text x="450" y="205" text-anchor="middle" fill="#52637a" font-family="Arial,sans-serif" font-size="19">This certificate is presented to</text>
+  <text x="450" y="251" text-anchor="middle" fill="#1b3655" font-family="Georgia,serif" font-size="36">Maheboob Pasha</text>
+  <text x="450" y="321" text-anchor="middle" fill="#1b3655" font-family="Georgia,serif" font-size="30">Modern Front-End Development</text>
+  <text x="450" y="385" text-anchor="middle" fill="#52637a" font-family="Arial,sans-serif" font-size="18">Specialization: Web Development</text>
+  <path d="M320 414h260" stroke="#d7dce4" stroke-width="2"/>
+  <text x="450" y="456" text-anchor="middle" fill="#52637a" font-family="Arial,sans-serif" font-size="17">OpenLearn Academy · SAMPLE</text>
+  <circle cx="450" cy="516" r="26" fill="#1b3655"/>
+  <path d="m450 499 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#e7c77f"/>
+</svg>
