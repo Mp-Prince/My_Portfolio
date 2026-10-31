@@ -4,6 +4,7 @@ import Home from './Pages/Home/Home';
 import Footer from './Components/Footer';
 import Resume from './Pages/Resume/Resume';
 import Certificate from './Pages/Certificates/Certificate';
+import { PageLoader } from './Components/Loading';
 import './Components/NavBar';
 import NavBar from './Components/NavBar';
 import { useState } from 'react';
@@ -31,14 +32,30 @@ function App() {
         <NavBar Mode = {mode} text = {text} toggel = {toggel} ></NavBar>
     <Routes>
       {/* <Route path='/' index element={<Home Mode = {mode} text = {text} ></Home>}> */}
-      <Route index element={<Home Mode = {mode} text = {text} ></Home>}>
+      <Route index element={
+        <PageLoader message="Loading home" Mode={mode}>
+          <Home Mode={mode} text={text} />
+        </PageLoader>
+      }>
       </Route>
-      <Route path='/Education' element={<Education Mode ={mode} text = {text}></Education>}>
+      <Route path='/Education' element={
+        <PageLoader message="Loading education" Mode={mode}>
+          <Education Mode={mode} text={text} />
+        </PageLoader>
+      }>
 
       </Route>
-      <Route path='/Resume' element={<Resume Mode={mode} text={text} />}>
+      <Route path='/Resume' element={
+        <PageLoader message="Loading resume" Mode={mode}>
+          <Resume Mode={mode} text={text} />
+        </PageLoader>
+      }>
       </Route>
-      <Route path='/Certificates' element={<Certificate Mode={mode} text={text} />}>
+      <Route path='/Certificates' element={
+        <PageLoader message="Loading certificates" Mode={mode}>
+          <Certificate Mode={mode} text={text} />
+        </PageLoader>
+      }>
       </Route>
       {/* <Home Mode = {mode} text = {text} ></Home> */}
     {/* <Education Mode ={mode} text = {text}></Education> */}

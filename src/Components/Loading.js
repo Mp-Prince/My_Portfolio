@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 export default function Loading({ message = 'Loading...', Mode = 'dark' }) {
     return (
         <section
@@ -14,7 +16,25 @@ export default function Loading({ message = 'Loading...', Mode = 'dark' }) {
             <div className="loading-progress" aria-hidden="true">
                 <span />
             </div>
-            <span className="loading-caption">Preparing your certificates</span>
+            <span className="loading-caption">Preparing your page</span>
         </section>
+    );
+}
+
+export function PageLoader({ children, message, Mode = 'dark' }) {
+    const [delayComplete, setDelayComplete] = useState(false);
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => setDelayComplete(true), 3000);
+        return () => window.clearTimeout(timer);
+    }, []);
+
+    return (
+        <>
+            <div hidden={!delayComplete} aria-hidden={!delayComplete}>
+                {children}
+            </div>
+            {!delayComplete && <Loading message={message} Mode={Mode} />}
+        </>
     );
 }
