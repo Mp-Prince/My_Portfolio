@@ -38,6 +38,7 @@ afterEach(() => {
 test('fetches and renders certificate data with its certificate image', async () => {
     render(<Certificate />);
 
+    expect(await screen.findByRole('status')).toHaveTextContent('Loading certificates');
     const card = await screen.findByRole('button', { name: /Modern Front-End Development/ });
     expect(global.fetch).toHaveBeenCalledWith(
         `${process.env.PUBLIC_URL}/certificates.json`,
@@ -49,6 +50,23 @@ test('fetches and renders certificate data with its certificate image', async ()
     );
     expect(within(card).getByText('What I did')).toBeInTheDocument();
     expect(within(card).getByText('What I learned')).toBeInTheDocument();
+});
+
+test('shows the themed loading screen while the certificate request is pending', async () => {
+    let resolveRequest;
+    global.fetch.mockReturnValue(new Promise((resolve) => {
+        resolveRequest = resolve;
+    }));
+
+    render(<Certificate Mode="light" />);
+
+    const loadingScreen = await screen.findByRole('status');
+    expect(loadingScreen).toHaveClass('portfolio-loading', 'light');
+    expect(loadingScreen).toHaveAttribute('aria-busy', 'true');
+    expect(loadingScreen.querySelector('.loading-progress span')).toBeInTheDocument();
+
+    resolveRequest(successfulResponse);
+    expect(await screen.findByRole('button', { name: /Modern Front-End Development/ })).toBeInTheDocument();
 });
 
 test('opens a large preview and closes it with Escape', async () => {

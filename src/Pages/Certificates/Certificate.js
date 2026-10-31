@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Loading from '../../Components/Loading';
 
 const certificateDataUrl = `${process.env.PUBLIC_URL}/certificates.json`;
 
@@ -159,6 +160,14 @@ export default function Certificate({ Mode = 'dark', text = 'light' }) {
         setSelectedCertificate(certificate);
     };
 
+    if (loading) {
+        return (
+            <main className={`certificate-page ${Mode} text-${text}`}>
+                <Loading message="Loading certificates" Mode={Mode} />
+            </main>
+        );
+    }
+
     return (
         <main className={`certificate-page ${Mode} text-${text}`}>
             <div className="container certificate-container">
@@ -166,12 +175,9 @@ export default function Certificate({ Mode = 'dark', text = 'light' }) {
                     <p className="eyebrow">MILESTONES & GROWTH</p>
                     <h1>Certificates</h1>
                     <p>A collection of learning milestones, hands-on work, and skills I’m building.</p>
-                    <span className="certificate-count">
-                        {loading ? 'LOADING CERTIFICATES' : `${String(certificates.length).padStart(2, '0')} SAMPLE CERTIFICATES`}
-                    </span>
+                    <span className="certificate-count">{`${String(certificates.length).padStart(2, '0')} SAMPLE CERTIFICATES`}</span>
                 </header>
 
-                {loading && <p className="certificate-status" role="status">Loading certificates...</p>}
                 {loadError && (
                     <div className="certificate-status" role="alert">
                         <p>{loadError}</p>
@@ -180,11 +186,11 @@ export default function Certificate({ Mode = 'dark', text = 'light' }) {
                         </button>
                     </div>
                 )}
-                {!loading && !loadError && certificates.length === 0 && (
+                {!loadError && certificates.length === 0 && (
                     <p className="certificate-status" role="status">No certificates to show yet.</p>
                 )}
 
-                {!loading && !loadError && certificates.length > 0 && (
+                {!loadError && certificates.length > 0 && (
                     <>
                         <section className="certificate-grid" aria-label="Certificate showcase">
                             {certificates.map((certificate) => (
