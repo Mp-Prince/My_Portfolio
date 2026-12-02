@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maheboob Pasha – Web Developer Resume</title>
+
+<!--
+  HOW TO EDIT
+  1. Open this file in any text editor (VS Code, Notepad) and change the text, OR
+  2. Open it in a browser and click "Edit mode" (top-right) to type directly on the page.
+     (Edit mode changes are NOT saved to the file; to keep them, edit the HTML source.)
+
+  LINKS: search for  href="  to find every link. Replace the GitHub and LinkedIn
+  addresses below with your own profile URLs (the PDF only had the generic homepages).
+
+  PRINT / SAVE AS PDF: press Ctrl+P (Cmd+P on Mac) or click "Print / Save PDF".
+  Choose paper size A4, margins "Default" or "None", and turn OFF "Headers and footers".
+-->
+
+<style>
+  :root {
+    --accent: #1b4f6b;
+    --text: #1f2933;
+    --muted: #5f6b76;
+    --line: #cfd8de;
+  }
+  * { box-sizing: border-box; }
+  html { background: #e9edf0; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Calibri, Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  /* ---------- Toolbar (never printed) ---------- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: flex-end; gap: 8px;
+    padding: 10px 16px;
+    background: #ffffffee;
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar button {
+    font: inherit; font-size: 13px;
+    padding: 7px 14px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--accent); background: #fff; color: var(--accent);
+  }
+  .toolbar button.primary { background: var(--accent); color: #fff; }
+  .toolbar button:hover { opacity: .88; }
+
+  /* ---------- Page ---------- */
+  .page {
+    width: 210mm; min-height: 297mm;
+    margin: 20px auto;
+    padding: 14mm 16mm;
+    background: #fff;
+    box-shadow: 0 2px 14px rgba(0,0,0,.15);
+  }
+  body.editing .page { outline: 2px dashed #e0a800; outline-offset: -6px; }
+
+  a { color: var(--accent); text-decoration: underline; }
+  a:hover { text-decoration: none; }
+
+  h1 {
+    margin: 0; font-size: 22pt; letter-spacing: .5px;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .title { margin: 2px 0 6px; font-size: 11.5pt; font-weight: 600; }
+  .contact { font-size: 9pt; color: var(--muted); }
+  .contact .sep { margin: 0 6px; color: var(--line); }
+
+  h2 {
+    margin: 16px 0 6px; padding-bottom: 3px;
+    font-size: 9.5pt; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--accent); border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0; }
+
+  .skills p { margin: 0 0 3px; }
+  .skills b { color: var(--accent); }
+
+  .item { margin-bottom: 9px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .row strong { font-size: 10.5pt; }
+  .row .meta { font-size: 9pt; color: var(--muted); white-space: nowrap; }
+  .stack { margin: 1px 0 3px; font-size: 9pt; font-style: italic; color: var(--muted); }
+  .item .sub { font-size: 9pt; color: var(--muted); font-style: italic; }
+
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+
+  [contenteditable="true"]:hover { background: #fff8dc; }
+  [contenteditable="true"]:focus { background: #fff3b0; outline: none; }
+
+  @media (max-width: 800px) {
+    .page { width: 100%; margin: 0; padding: 20px 16px; box-shadow: none; }
+    .row { flex-direction: column; gap: 0; }
+  }
+
+  /* ---------- Print ---------- */
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none !important; }
+    .page {
+      width: auto; min-height: 0; margin: 0;
+      padding: 12mm 15mm; box-shadow: none; outline: none !important;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: var(--accent); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="toolbar">
+  <button id="editBtn" type="button">Edit mode</button>
+  <button class="primary" type="button" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<main class="page" id="resume">
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>Maheboob Pasha</h1>
+    <div class="title">Web Developer</div>
+    <div class="contact">
+      Raichur, India
+      <span class="sep">|</span><a href="tel:+916366156079">6366156079</a>
+      <span class="sep">|</span><a href="mailto:maheboob.pasha.tech@gmail.com">maheboob.pasha.tech@gmail.com</a>
+      <span class="sep">|</span><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep">|</span><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="sep">|</span><a href="https://prince-portfolio-main.vercel.app/" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+  </header>
+
+  <!-- ===== SUMMARY ===== -->
+  <section>
+    <h2>Professional Summary</h2>
+    <p>
+      Entry-level Web Developer with hands-on experience developing full-stack applications using PHP, React, JavaScript,
+      MySQL, PostgreSQL, and REST APIs. Skilled in building responsive user interfaces, implementing backend functionality,
+      designing database solutions, and integrating third-party APIs. Experienced in developing real-world applications
+      including patient appointment booking, stadium management, and AI-powered complaint processing systems. Currently
+      pursuing an MCA with strong foundations in data structures, database design, problem-solving, and modern web
+      development, seeking a Full-Stack Developer role focused on building scalable applications with AI integration.
+    </p>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="skills">
+    <h2>Technical Skills</h2>
+    <p><b>Languages:</b> JavaScript, PHP, Python, Java, C</p>
+    <p><b>Frontend:</b> React 18, HTML5, CSS3, Tailwind CSS, Bootstrap 5</p>
+    <p><b>Backend:</b> Node.js, Express, UV, PHP, (Apache/LAMP stack)</p>
+    <p><b>Databases:</b> MySQL, MongoDB, SQLite, PostgreSQL</p>
+    <p><b>Tools &amp; Practices:</b> Git, REST APIs (Twilio), Responsive Design, Data Structures &amp; Algorithms (DSA)</p>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section>
+    <h2>Projects</h2>
+
+    <!-- To add a project: copy one whole <div class="item"> ... </div> block and edit it. -->
+    <div class="item">
+      <div class="row"><strong>Doctor Appointment System</strong><span class="meta">Individual Project</span></div>
+      <div class="stack">PHP · JavaScript · MySQL · Twilio API · Apache (Backend Server)</div>
+      <ul>
+        <li>Designed and built a responsive full-stack appointment booking platform in PHP, cutting customer booking time by an estimated 40%.</li>
+        <li>Integrated the Twilio API to automate instant SMS booking confirmations, achieving a 99% message delivery rate.</li>
+        <li>Optimized the relational MySQL schema to reliably handle concurrent user bookings without conflicts.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><strong>Stadium Management System</strong><span class="meta">PromptWars Virtual Hackathon</span></div>
+      <div class="stack">React 18 · Tailwind CSS · Bootstrap 5 · Python</div>
+      <ul>
+        <li>Built a stateful, dark-themed front end web app simulating and optimizing stadium crowd management, with no dependency on external hardware.</li>
+        <li>Designed an interactive 4-stage fan journey — arrival &amp; parking, gate entry &amp; security, concourse wayfinding, and seat localization — to demonstrate end-to-end UX thinking.</li>
+        <li>Implemented smooth client-side state management to power responsive, real-time interactions.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><strong>Log Complaint</strong><span class="meta">Individual Project</span></div>
+      <div class="stack">React · Python · FastAPI · PostgreSQL · Node.js (Frontend Server) · Uv (Backend Server)</div>
+      <ul>
+        <li>Built an AI-powered deviation intake and complaint logging system for pharmaceutical manufacturing, integrating NLP for automated text extraction.</li>
+        <li>Implemented structured data logging and seamless frontend–backend communication to reduce manual reporting effort.</li>
+        <li>Achieved smoother issue tracking and strengthened compliance workflows, making the reporting process more efficient and reliable.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="row"><strong>Master of Computer Applications (MCA)</strong><span class="meta">2025 – Present</span></div>
+      <div class="sub">Acharya Institute of Technology, Bangalore &nbsp;|&nbsp; CGPA: 8.00</div>
+    </div>
+    <div class="item">
+      <div class="row"><strong>Bachelor of Computer Applications (BCA)</strong><span class="meta">2022 – 2025</span></div>
+      <div class="sub">Laxmi Venkatesh Desai College, Raichur &nbsp;|&nbsp; CGPA: 8.32</div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <section>
+    <h2>Certifications</h2>
+    <ul>
+      <li>PromptWars Virtual – Certificate of Appreciation | Google for Developers &amp; Hack2Skill (Issued: Aug 2026). Recognized for building and submitting a verified Generative AI solution for Challenge.</li>
+      <li>Head Held High Foundation — Communication Skills, Life Skills, Digital Literacy, Logical Thinking &amp; Reasoning</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+  // "Edit mode" lets you click and type directly on the page (not saved to the file).
+  var btn = document.getElementById('editBtn');
+  var page = document.getElementById('resume');
+  btn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('editing');
+    page.querySelectorAll('h1, .title, .contact, p, li, strong, .meta, .stack, .sub')
+        .forEach(function (el) { el.setAttribute('contenteditable', on ? 'true' : 'false'); });
+    btn.textContent = on ? 'Done editing' : 'Edit mode';
+  });
+</script>
+
+</body>
+</html>
