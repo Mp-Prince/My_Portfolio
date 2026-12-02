@@ -5,6 +5,13 @@ export default function NavBar(prop) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const closeMenu = () => setIsMenuOpen(false);
+    const navLinks = [
+        { label: 'Home', to: '/' },
+        { label: 'Education', to: '/Education' },
+        { label: 'Resume', to: '/Resume' },
+        // { label: 'Certificates', to: '/Certificates' },
+        // { label: 'Projects', to: '/Projects' },
+    ];
 
     return (
         <nav className={`portfolio-nav ${prop.Mode}`} data-bs-theme={`${prop.Mode}`}>
@@ -17,23 +24,36 @@ export default function NavBar(prop) {
                 </button>
                 <div className={`navbar-collapse ${isMenuOpen ? 'show' : ''} text-${prop.text}`} id="navbarNav">
                     <ul className="navbar-nav portfolio-links ms-auto">
-                        <li className="nav-item">
-                            <NavLink to="/" className="nav-link" onClick={closeMenu} end>Home</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/Education" className="nav-link" onClick={closeMenu} end>Education</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/Resume" className="nav-link" onClick={closeMenu} end>Resume</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/Certificates" className="nav-link" onClick={closeMenu} end>Certificates</NavLink>
-                        </li>
+                        {navLinks.map((link) => (
+                            <li className="nav-item" key={link.to}>
+                                <NavLink
+                                    to={link.to}
+                                    className="nav-link"
+                                    onClick={closeMenu}
+                                    end={link.to === '/'}
+                                >
+                                    {link.label}
+                                </NavLink>
+                            </li>
+                        ))}
                     </ul>
                     <div className="theme-control">
-                        <input className="form-check-input" type="checkbox" id="checkNativeSwitch" onChange={prop.toggel} checked={prop.Mode === 'light'} />
-                        <label className={`form-check-label text-${prop.text}`} htmlFor="checkNativeSwitch">
-                            {prop.Mode === 'dark' ? 'Light mode' : 'Dark mode'}
+                        <input
+                            className="theme-toggle-input"
+                            type="checkbox"
+                            id="themeToggle"
+                            onChange={prop.toggel}
+                            checked={prop.Mode === 'light'}
+                        />
+                        <label className="theme-toggle" htmlFor="themeToggle" title={`Switch to ${prop.Mode === 'dark' ? 'light' : 'dark'} mode`}>
+                            <span className="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+                            <span className="theme-toggle-track" aria-hidden="true">
+                                <span className="theme-toggle-thumb"></span>
+                            </span>
+                            <span className="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+                            <span className="visually-hidden">
+                                Switch to {prop.Mode === 'dark' ? 'light' : 'dark'} mode
+                            </span>
                         </label>
                     </div>
                 </div>

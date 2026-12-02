@@ -4,6 +4,7 @@ import Home from './Pages/Home/Home';
 import Footer from './Components/Footer';
 import Resume from './Pages/Resume/Resume';
 import Certificate from './Pages/Certificates/Certificate';
+import Projects from './Pages/Projects/Projects';
 import { PageLoader } from './Components/Loading';
 import './Components/NavBar';
 import NavBar from './Components/NavBar';
@@ -54,6 +55,12 @@ function App() {
       <Route path='/Certificates' element={
         <PageLoader message="Loading certificates" Mode={mode}>
           <Certificate Mode={mode} text={text} />
+        </PageLoader>
+      }>
+      </Route>
+      <Route path='/Projects' element={
+        <PageLoader message="Loading projects" Mode={mode}>
+          <Projects Mode={mode} text={text} />
         </PageLoader>
       }>
       </Route>
