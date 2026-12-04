@@ -9,7 +9,7 @@ export default function NavBar(prop) {
         { label: 'Home', to: '/' },
         { label: 'Education', to: '/Education' },
         { label: 'Resume', to: '/Resume' },
-        // { label: 'Certificates', to: '/Certificates' },
+        { label: 'Certificates', to: '/Certificates' },
         // { label: 'Projects', to: '/Projects' },
     ];
 

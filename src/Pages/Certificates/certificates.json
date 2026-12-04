@@ -1,0 +1,50 @@
+[
+  {
+    "id": "anthrena-hackathon",
+    "name": "Anthrena'26 Hackathon Participation",
+    "specialization": "Statistics & Data Science",
+    "issuer": "Anthrena, CHRIST (Deemed to be University)",
+    "description": "Recognition for enthusiastic participation in the PXPECTATIONS'26 intercollegiate fest organized by the Department of Statistics & Data Science.",
+    "ranking": "07 / 30",
+    "completed": ["28–29 September 2026 hackathon participation", "Collaborative problem-solving and technical presentation"],
+    "learned": ["Teamwork in an intercollegiate hackathon", "Creative and committed project execution"],
+    "image": "Anthrena(Christ) hackathon_page-0001.jpg",
+    "link": ""
+  },
+  {
+    "id": "prompt-wars",
+    "name": "PromptWars Virtual Certificate of Appreciation",
+    "specialization": "Generative AI",
+    "issuer": "Google for Developers & Hack2Skill",
+    "description": "Certificate of appreciation for contributing to a verified Generative AI solution for Challenge 1 during PromptWars Virtual.",
+    "ranking": "Participant",
+    "completed": ["Built and submitted a Generative AI solution", "Demonstrated proactive and practical implementation"],
+    "learned": ["Prompt engineering", "Building and deploying AI solutions"],
+    "image": "Prompt Wars.jpg",
+    "link": ""
+  },
+  {
+    "id": "research-methodologies",
+    "name": "Research Methodologies and IPR",
+    "specialization": "Research & Intellectual Property",
+    "issuer": "VTU - Centre for Online Education",
+    "description": "Course completion certificate for Research Methodologies and IPR, awarded with Elite Gold status.",
+    "ranking": "Elite Gold",
+    "completed": ["Completed 3 credits", "Course completed on August 25, 2026"],
+    "learned": ["Research methodology", "Intellectual property rights"],
+    "image": "Research Methodologies and IPR.jpg",
+    "link": ""
+  },
+  {
+    "id": "head-held-high-training",
+    "name": "Make India Capable Training Program",
+    "specialization": "Communication & Life Skills",
+    "issuer": "Head Held High Foundation",
+    "description": "Successfully completed the 45-day Make India Capable Training Program conducted by Head Held High Foundation.",
+    "ranking": "Completed",
+    "completed": ["Completed 45 days of training", "Training conducted from December 23 to January 24"],
+    "learned": ["Communication skills", "Life skills", "Digital literacy", "Logic skills and reasoning"],
+    "image": "HeadHeldHigh.jpg",
+    "link": ""
+  }
+]

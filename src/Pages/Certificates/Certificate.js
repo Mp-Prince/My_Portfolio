@@ -1,34 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
-import Loading from '../../Components/Loading';
-
-const certificateDataUrl = `${process.env.PUBLIC_URL}/certificates.json`;
+import certificateData from './certificates.json';
 
 function getCertificateImage(image) {
-    return `${process.env.PUBLIC_URL}${image}`;
+    const publicUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+    return `${publicUrl}/certificates/${encodeURIComponent(image)}`;
 }
 
 function CertificateCard({ certificate, onOpen }) {
     const handleKeyDown = (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
+            if (certificate.link) {
+                window.open(certificate.link, '_blank', 'noopener noreferrer');
+            } else {
+                onOpen(certificate, event.currentTarget);
+            }
+        }
+    };
+
+    const handleClick = (event) => {
+        if (certificate.link) {
+            window.open(certificate.link, '_blank', 'noopener noreferrer');
+        } else {
             onOpen(certificate, event.currentTarget);
         }
     };
 
     return (
         <article
-            className="certificate-card"
+            className={`certificate-card ${certificate.link ? 'linkable' : ''}`}
             role="button"
-            tabIndex={0}
+            tabIndex={certificate.link ? undefined : 0}
             aria-labelledby={`${certificate.id}-title`}
-            onClick={(event) => onOpen(certificate, event.currentTarget)}
+            onClick={handleClick}
             onKeyDown={handleKeyDown}
         >
-            <img className="certificate-card-image" src={getCertificateImage(certificate.image)} alt={`Sample certificate for ${certificate.name}`} />
+            <img className="certificate-card-image" src={getCertificateImage(certificate.image)} alt={`Certificate for ${certificate.name}`} />
             <div className="certificate-card-body">
                 <div className="certificate-card-meta">
                     <span className="certificate-specialization">{certificate.specialization}</span>
-                    <span className="certificate-sample-tag">Sample</span>
                 </div>
                 <h2 id={`${certificate.id}-title`}>{certificate.name}</h2>
                 <p className="certificate-issuer">{certificate.issuer}</p>
@@ -49,7 +59,17 @@ function CertificateCard({ certificate, onOpen }) {
                         <ul>{certificate.learned.map((item) => <li key={item}>{item}</li>)}</ul>
                     </section>
                 </div>
-                <p className="certificate-view-hint">Select to view certificate <span aria-hidden="true">&rarr;</span></p>
+                <p className="certificate-view-hint">
+                    {certificate.link ? (
+                        <>
+                            Click to open certificate link <span aria-hidden="true">&rarr;</span>
+                        </>
+                    ) : (
+                        <>
+                            Select to view certificate <span aria-hidden="true">&rarr;</span>
+                        </>
+                    )}
+                </p>
             </div>
         </article>
     );
@@ -83,7 +103,7 @@ function CertificatePreview({ certificate, closeButtonRef, onClose }) {
                 <img
                     className="certificate-preview-image"
                     src={getCertificateImage(certificate.image)}
-                    alt={`Large sample certificate for ${certificate.name}`}
+                    alt={`Large certificate preview for ${certificate.name}`}
                 />
             </section>
         </div>
@@ -91,50 +111,10 @@ function CertificatePreview({ certificate, closeButtonRef, onClose }) {
 }
 
 export default function Certificate({ Mode = 'dark', text = 'light' }) {
-    const [certificates, setCertificates] = useState([]);
+    const [certificates] = useState(certificateData);
     const [selectedCertificate, setSelectedCertificate] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [loadError, setLoadError] = useState('');
-    const [reloadCount, setReloadCount] = useState(0);
     const closeButtonRef = useRef(null);
     const triggerRef = useRef(null);
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        async function loadCertificates() {
-            setLoading(true);
-            setLoadError('');
-
-            try {
-                const response = await fetch(certificateDataUrl, { signal: controller.signal });
-                if (!response.ok) {
-                    throw new Error(`Certificate request failed: ${response.status}`);
-                }
-
-                const data = await response.json();
-                if (!Array.isArray(data)) {
-                    throw new Error('Certificate data must be an array.');
-                }
-
-                setCertificates(data);
-            } catch (error) {
-                if (error.name === 'AbortError') {
-                    return;
-                }
-
-                console.error('Unable to load certificate data.', error);
-                setLoadError('Certificates could not be loaded. Please try again.');
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        loadCertificates();
-        return () => controller.abort();
-    }, [reloadCount]);
 
     useEffect(() => {
         if (selectedCertificate) {
@@ -160,14 +140,6 @@ export default function Certificate({ Mode = 'dark', text = 'light' }) {
         setSelectedCertificate(certificate);
     };
 
-    if (loading) {
-        return (
-            <main className={`certificate-page ${Mode} text-${text}`}>
-                <Loading message="Loading certificates" Mode={Mode} />
-            </main>
-        );
-    }
-
     return (
         <main className={`certificate-page ${Mode} text-${text}`}>
             <div className="container certificate-container">
@@ -175,22 +147,14 @@ export default function Certificate({ Mode = 'dark', text = 'light' }) {
                     <p className="eyebrow">MILESTONES & GROWTH</p>
                     <h1>Certificates</h1>
                     <p>A collection of learning milestones, hands-on work, and skills I’m building.</p>
-                    <span className="certificate-count">{`${String(certificates.length).padStart(2, '0')} SAMPLE CERTIFICATES`}</span>
+                    <span className="certificate-count">{`${String(certificates.length).padStart(2, '0')} CERTIFICATES`}</span>
                 </header>
 
-                {loadError && (
-                    <div className="certificate-status" role="alert">
-                        <p>{loadError}</p>
-                        <button className="certificate-retry" type="button" onClick={() => setReloadCount((count) => count + 1)}>
-                            Try again
-                        </button>
-                    </div>
-                )}
-                {!loadError && certificates.length === 0 && (
+                {certificates.length === 0 && (
                     <p className="certificate-status" role="status">No certificates to show yet.</p>
                 )}
 
-                {!loadError && certificates.length > 0 && (
+                {certificates.length > 0 && (
                     <>
                         <section className="certificate-grid" aria-label="Certificate showcase">
                             {certificates.map((certificate) => (
@@ -201,7 +165,7 @@ export default function Certificate({ Mode = 'dark', text = 'light' }) {
                                 />
                             ))}
                         </section>
-                        <p className="certificate-disclaimer">Sample certificate details are placeholders and can be replaced with verified credentials.</p>
+                        <p className="certificate-disclaimer">Verified certificates and their issue details are listed above.</p>
                     </>
                 )}
             </div>
