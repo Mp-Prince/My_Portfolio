@@ -54,7 +54,7 @@
   /* ---------- Page ---------- */
   .page {
     width: 210mm; min-height: 297mm;
-    margin: 20px auto;
+    margin: 10px auto;
     padding: 14mm 16mm;
     background: #fff;
     box-shadow: 0 2px 14px rgba(0,0,0,.15);
@@ -80,6 +80,26 @@
   }
   p { margin: 0; }
 
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    font-size: 9.5pt;
+  }
+  .skills-grid .category {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .skills-grid .techs {
+    color: var(--text);
+  }
+
+  @media (max-width: 800px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .skills p { margin: 0 0 3px; }
   .skills b { color: var(--accent); }
 
@@ -99,16 +119,30 @@
   @media (max-width: 800px) {
     .page { width: 100%; margin: 0; padding: 20px 16px; box-shadow: none; }
     .row { flex-direction: column; gap: 0; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .skills-grid {
+      grid-template-columns: 1fr 1fr;
+      font-size: 9pt;
+    }
+    .row {
+      flex-wrap: nowrap;
+    }
   }
 
   /* ---------- Print ---------- */
-  @page { size: A4; margin: 0; }
+  @page { size: A4; margin: 10mm 12mm 10mm 12mm; }
+  @page :first { margin-top: 12mm; }
+  @page :left { margin-top: 18mm; }
+  @page :right { margin-top: 18mm; }
   @media print {
     html, body { background: #fff; }
     .toolbar { display: none !important; }
     .page {
       width: auto; min-height: 0; margin: 0;
-      padding: 12mm 15mm; box-shadow: none; outline: none !important;
+      padding: 0; box-shadow: none; outline: none !important;
     }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     a { color: var(--accent); }
@@ -128,7 +162,7 @@
   <!-- ===== HEADER ===== -->
   <header>
     <h1>Maheboob Pasha</h1>
-    <div class="title">Web Developer & Data Science</div>
+    <div class="title">Full-Stack Developer | Data Science Enthusiast</div>
     <div class="contact">
       Raichur, India
       <span class="sep">|</span><a href="tel:+916366156079">6366156079</a>
@@ -142,19 +176,31 @@
   <!-- ===== SUMMARY ===== -->
   <section>
     <h2>Professional Summary</h2>
-    <p>
+    <!-- <p>
       Full-Stack Web Developer with a specialization in Data Science, skilled in building scalable, user-friendly web applications. Able to work with modern technologies and combine strong development skills with data analytics to create practical, data-driven solutions. Currently pursuing an MCA, with a solid foundation in data structures, data analytics, and modern web development. Seeking a role in Full-Stack Development with Data Science integration
+    </p> -->
+    <p>
+      Full-Stack Web Developer and Data Science enthusiast pursuing a Master of Computer Applications (MCA), with experience building responsive web applications and data-driven solutions. Skilled in React, JavaScript, Python, FastAPI, PHP, and relational databases. Interested in solving real-world business problems through technology, developing interactive dashboards, and transforming data into meaningful insights.
     </p>
   </section>
 
   <!-- ===== SKILLS ===== -->
   <section class="skills">
     <h2>Technical Skills</h2>
-    <p><b>Languages:</b> JavaScript, PHP, Python, Java, C</p>
-    <p><b>Frontend:</b> React 18, HTML5, CSS3, Tailwind CSS, Bootstrap 5</p>
-    <p><b>Backend:</b> Node.js, Express, UV, PHP, (Apache/LAMP stack)</p>
-    <p><b>Databases:</b> MySQL, MongoDB, SQLite, PostgreSQL</p>
-    <p><b>Tools &amp; Practices:</b> Git, REST APIs (Twilio), Responsive Design, Data Structures &amp; Algorithms (DSA)</p>
+    <div class="skills-grid">
+      <span class="category">Programming Languages</span>
+      <span class="techs">Python, JavaScript, Java, C</span>
+      <span class="category">Frontend</span>
+      <span class="techs">React.js, HTML5, CSS3, Bootstrap 5, Tailwind CSS</span>
+      <span class="category">Backend</span>
+      <span class="techs">FastAPI, Node.js, Express.js, PHP</span>
+      <span class="category">Databases</span>
+      <span class="techs">MySQL, PostgreSQL, MongoDB, SQLite</span>
+      <span class="category">Data Science</span>
+      <span class="techs">Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</span>
+      <span class="category">Tools</span>
+      <span class="techs">Git, GitHub, uv, REST APIs</span>
+    </div>
   </section>
 
   <!-- ===== PROJECTS ===== -->
