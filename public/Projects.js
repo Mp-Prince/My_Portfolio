@@ -28,7 +28,7 @@ const projects = [
     type: "Individual Project",
     stack: "React · Bootstrap 5.3 (PWA) · Python · FastAPI · PostgreSQL · pgvector · LLM + RAG",
     link: "https://air-wise-ai-fild.vercel.app/",
-    demo: "https://drive.google.com/file/d/1ovctarytGPOxNAS7dwPA6MOCwrsB6IC2/view?usp=sharing",
+    demo: "https://drive.google.com/file/d/1Vx32nqrIH7xdDZ-ICQXeYVewhF4tSSZL/view?usp=sharing",
     bullets: [
       "Built AirWise AI, an air-quality, daily-planning, and sustainability companion as a React + Bootstrap 5.3 PWA with a Python + FastAPI backend and PostgreSQL + pgvector database.",
       "Connected local OpenAQ air-quality measurements and OpenWeatherMap weather readings with user health sensitivities to deliver deterministic/AI guidance and routine scheduling.",
